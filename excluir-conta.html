@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exclusão de Conta e Dados — ComandFy</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    :root {
+      --bg: #18291F;
+      --surface: #23372B;
+      --surface-light: #F4F7F5;
+      --primary: #2E7D32;
+      --danger: #C62828;
+      --accent: #C59A3F;
+      --text: #1A241E;
+      --text-muted: #556B5D;
+      --border: #D8E3DC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--surface-light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--bg) 0%, var(--surface) 100%);
+      color: #FFFFFF;
+      padding: 36px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+    }
+
+    header h1 {
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    header p {
+      color: #C9D6CE;
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 28px auto 56px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 6px 24px rgba(24, 41, 31, 0.06);
+    }
+
+    h2 {
+      font-size: 18px;
+      color: var(--bg);
+      margin-top: 26px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #E8EFEA;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #26332B;
+    }
+
+    ul,
+    ol {
+      margin: 8px 0 16px 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: #26332B;
+    }
+
+    .warning-box {
+      background: #FFF8E1;
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #5D4037;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--danger);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .nav-back {
+      display: inline-block;
+      margin-top: 24px;
+      text-decoration: none;
+      background: var(--bg);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0 20px 40px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        margin: 16px 12px 40px;
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <img src="./icon.png" alt="Logo ComandFy" class="logo" />
+      <h1>Exclusão de Conta e Dados — ComandFy</h1>
+      <p>Aplicativo Android - ComandFy</p>
+    </div>
+  </header>
+
+  <main>
+    <p>
+      Você pode solicitar a exclusão definitiva da sua conta do <strong>ComandFy</strong> e de todos os dados associados
+      nos nossos servidores mesmo que já tenha desinstalado o aplicativo do seu celular.
+    </p>
+
+    <h2>Como Solicitar a Exclusão da Conta</h2>
+    <ol>
+      <li>Envie um e-mail a partir do <strong>mesmo endereço de e-mail cadastrado</strong> na sua conta ComandFy
+        clicando no botão abaixo.</li>
+      <li>Informe no corpo da mensagem o <strong>nome do estabelecimento</strong> cadastrado e confirme que deseja
+        excluir definitivamente sua conta.</li>
+      <li>Nossa equipe validará a titularidade e concluirá a exclusão definitiva em até <strong>15 dias
+          corridos</strong>, enviando uma confirmação por e-mail.</li>
+    </ol>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; margin-bottom: 12px;">
+      <a class="cta-btn" style="margin-top: 0;" target="_blank" rel="noopener noreferrer"
+        href="https://mail.google.com/mail/?view=cm&fs=1&to=ceciliusousa@gmail.com&su=Solicita%C3%A7%C3%A3o%20de%20Exclus%C3%A3o%20de%20Conta%20-%20ComandFy&body=Ol%C3%A1%2C%20solicito%20a%20exclus%C3%A3o%20definitiva%20da%20minha%20conta%20ComandFy%20e%20dos%20dados%20vinculados.%0A%0AE-mail%20da%20conta%3A%20%0ANome%20do%20estabelecimento%3A%20">
+        Solicitar Exclusão pelo Gmail
+      </a>
+    </div>
+    <p style="font-size: 13px; color: #556B5D;">
+      Ou envie diretamente para: <strong style="color: #18291F;">ceciliusousa@gmail.com</strong>
+      <button type="button" onclick="navigator.clipboard.writeText('ceciliusousa@gmail.com'); this.textContent='Copiado!';"
+        style="margin-left: 8px; padding: 4px 10px; border-radius: 6px; border: 1px solid #D8E3DC; background: #F4F7F5; color: #18291F; font-weight: 600; cursor: pointer; font-size: 12px;">
+        Copiar e-mail
+      </button>
+    </p>
+
+    <div class="warning-box">
+      <strong>Importante sobre Assinaturas Ativas:</strong> A exclusão da conta no ComandFy não cancela automaticamente
+      uma assinatura recorrente ativa na Google Play Store. Para evitar cobranças futuras, cancele sua assinatura
+      diretamente em <strong>Google Play Store &gt; Pagamentos e assinaturas &gt; Assinaturas &gt; ComandFy</strong>.
+    </div>
+
+    <h2>Quais Dados São Excluídos</h2>
+    <ul>
+      <li>Credenciais de login (e-mail e registro de autenticação no Supabase Auth).</li>
+      <li>Perfil do proprietário, registro do estabelecimento (tenant), códigos de acesso de atendentes, pedidos ativos
+        em nuvem e tokens de notificação push (FCM).</li>
+      <li>Dados armazenados localmente no seu aparelho são removidos automaticamente ao desinstalar o aplicativo.</li>
+    </ul>
+
+    <h2>Quais Dados Podem Ser Mantidos</h2>
+    <ul>
+      <li>Registros anônimos de prevenção à fraude (hash criptográfico irreversível sem dados pessoais) ou registros de
+        faturamento exigidos por obrigações legais/fiscais pela Google Play Store.</li>
+    </ul>
+
+    <a href="./index.html" class="nav-back">&larr; Voltar para a Central Legal</a>
+  </main>
+
+  <footer>
+    &copy; 2026 ComandFy &bull; <a href="./privacidade.html" style="color: #2E7D32;">Política de Privacidade</a>
+  </footer>
+</body>
+
+</html>
