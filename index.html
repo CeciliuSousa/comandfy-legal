@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ComandFy — Central Legal e Privacidade</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    :root {
+      --bg: #18291F;
+      --surface: #23372B;
+      --surface-light: #F4F7F5;
+      --primary: #2E7D32;
+      --accent: #C59A3F;
+      --text: #1A241E;
+      --text-muted: #556B5D;
+      --border: #D8E3DC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--surface-light);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--bg) 0%, var(--surface) 100%);
+      color: #FFFFFF;
+      padding: 48px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    .logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      margin-bottom: 16px;
+    }
+    header h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+    header p { color: #C9D6CE; margin-top: 8px; font-size: 15px; max-width: 540px; margin-inline: auto; }
+    main {
+      max-width: 760px;
+      margin: -28px auto 48px;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 6px 20px rgba(24, 41, 31, 0.06);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: #E8F5E9;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .badge.danger { background: #FFEBEE; color: #C62828; }
+    .card h2 { font-size: 19px; color: var(--bg); }
+    .card p { font-size: 14px; color: var(--text-muted); }
+    .cta { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--primary); font-size: 14px; }
+    footer {
+      text-align: center;
+      padding: 24px 20px 40px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./icon.png" alt="Logo ComandFy" class="logo" />
+    <h1>ComandFy</h1>
+    <p>Gestão Inteligente de Comandas, Mesas e Salão para Restaurantes, Cafeterias e Lanchonetes.</p>
+  </header>
+  <main>
+    <div class="grid">
+      <a class="card" href="./guia-testadores.html">
+        <span class="badge">Teste Oficial</span>
+        <h2>Guia Rápido para Testadores</h2>
+        <p>Passo a passo simples para instalar o ComandFy pela Play Store e testar todas as funções do aplicativo em poucos minutos.</p>
+        <span class="cta">Abrir Guia de Testes &rarr;</span>
+      </a>
+      <a class="card" href="./privacidade.html">
+        <span class="badge">LGPD &amp; Google Play</span>
+        <h2>Política de Privacidade</h2>
+        <p>Entenda com transparência quais dados o ComandFy utiliza, como protegemos as informações do seu estabelecimento e quais permissões o app solicita.</p>
+        <span class="cta">Ler Política de Privacidade &rarr;</span>
+      </a>
+      <a class="card" href="./termos.html">
+        <span class="badge">Contrato de Uso</span>
+        <h2>Termos de Serviço</h2>
+        <p>Confira as regras de uso do aplicativo ComandFy, período de avaliação gratuita, assinatura via Google Play e responsabilidades.</p>
+        <span class="cta">Ler Termos de Serviço &rarr;</span>
+      </a>
+      <a class="card" href="./excluir-conta.html">
+        <span class="badge danger">Controle de Dados</span>
+        <h2>Exclusão de Conta e Dados</h2>
+        <p>Saiba como solicitar a exclusão definitiva da sua conta ComandFy e de todos os registros vinculados nos nossos servidores.</p>
+        <span class="cta">Solicitar Exclusão de Conta &rarr;</span>
+      </a>
+    </div>
+  </main>
+  <footer>
+    &copy; 2026 ComandFy. Todos os direitos reservados.
+  </footer>
+</body>
+</html>

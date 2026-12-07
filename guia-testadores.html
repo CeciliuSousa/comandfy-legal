@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Rápido e Avaliação para Testadores — ComandFy</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    :root {
+      --bg: #18291F;
+      --surface: #23372B;
+      --surface-light: #F4F7F5;
+      --primary: #2E7D32;
+      --primary-hover: #246627;
+      --accent: #C59A3F;
+      --text: #1A241E;
+      --text-muted: #556B5D;
+      --border: #D8E3DC;
+      --danger: #C62828;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--surface-light);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--bg) 0%, var(--surface) 100%);
+      color: #FFFFFF;
+      padding: 40px 20px 56px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+    header h1 { font-size: 26px; font-weight: 800; }
+    header p { color: #C9D6CE; font-size: 15px; max-width: 580px; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .hero-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 6px 18px rgba(46, 125, 50, 0.35);
+    }
+    .hero-btn-secondary {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+    main {
+      max-width: 760px;
+      margin: -28px auto 56px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .notice {
+      background: #FFF8E1;
+      border: 1px solid #F3D999;
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 14.5px;
+      color: #4E342E;
+      box-shadow: 0 4px 14px rgba(24, 41, 31, 0.06);
+    }
+    .notice ul {
+      margin: 8px 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 16px rgba(24, 41, 31, 0.05);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-body h2 { font-size: 17px; color: var(--bg); margin-bottom: 6px; }
+    .step-body p { font-size: 14.5px; color: #26332B; margin-bottom: 8px; }
+    .step-body ul { margin-left: 18px; font-size: 14px; color: var(--text-muted); }
+    .step-body li { margin-bottom: 4px; }
+    .tip-box {
+      background: #E8F5E9;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #1B5E20;
+      margin-top: 8px;
+    }
+
+    /* Formulário de Avaliação dos Testadores */
+    .survey-card {
+      background: #FFFFFF;
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 26px rgba(24, 41, 31, 0.08);
+      margin-top: 8px;
+    }
+    .survey-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .survey-badge {
+      display: inline-block;
+      background: #E8F5E9;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+    .survey-header h2 {
+      font-size: 21px;
+      color: var(--bg);
+      margin-bottom: 6px;
+    }
+    .survey-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label.field-title {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--bg);
+      margin-bottom: 6px;
+    }
+    .field-hint {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .req { color: var(--danger); }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #FAFDFB;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .option-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #FAFDFB;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .option-chip:hover {
+      border-color: var(--primary);
+      background: #F1F8F2;
+    }
+    .option-chip input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(46, 125, 50, 0.28);
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .submit-btn:hover { background: var(--primary-hover); }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .form-status {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      display: none;
+    }
+    .form-status.success {
+      display: block;
+      background: #E8F5E9;
+      border: 1px solid #A5D6A7;
+      color: #1B5E20;
+    }
+    .form-status.error {
+      display: block;
+      background: #FFEBEE;
+      border: 1px solid #EF9A9A;
+      color: #B71C1C;
+    }
+
+    .feedback-card {
+      background: var(--bg);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px 22px;
+      text-align: center;
+    }
+    .feedback-card h2 { font-size: 18px; margin-bottom: 6px; }
+    .feedback-card p { color: #C9D6CE; font-size: 13.5px; margin-bottom: 14px; }
+    .feedback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-gold {
+      background: var(--accent);
+      color: #18291F;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 0 20px 40px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    @media (max-width: 640px) {
+      .step-card { padding: 18px 16px; gap: 12px; }
+      .survey-card { padding: 20px 16px; }
+      .form-grid-2, .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <img src="./icon.png" alt="Logo ComandFy" class="logo" />
+      <h1>Guia Rápido para Testadores</h1>
+      <p>Obrigado por ajudar a testar o <strong>ComandFy</strong>! Preparamos um passo a passo simples para você explorar o aplicativo e nos enviar sua avaliação.</p>
+      <div class="hero-actions">
+        <a class="hero-btn" target="_blank" rel="noopener noreferrer" href="https://play.google.com/apps/testing/com.comandfy.app">
+          Aceitar Convite e Baixar na Play Store
+        </a>
+        <a class="hero-btn-secondary" href="#avaliacao-testadores">
+          Responder Formulário de Feedback ↓
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice">
+      <strong>Importante para a aprovação na Google Play:</strong>
+      <ul>
+        <li>Após instalar, <strong>não desinstale o app durante os 14 dias</strong> do teste fechado.</li>
+        <li>Tente abrir o ComandFy <strong>todos os dias por cerca de 5 minutinhos</strong>, passando por todas as telas (Cardápio, Comandas, Pedidos, Notas, Relatórios e Configurações).</li>
+        <li><strong>Responda o formulário de avaliação abaixo entre o 7º e o 10º dia de uso</strong> — seu relato ajuda diretamente a aprimorar o aplicativo antes do lançamento oficial!</li>
+        <li>Você poderá receber lembretes rápidos pelo nosso e-mail oficial <strong>suporte@cascdev.com</strong> durante o período de testes.</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h2>Aceite o convite e instale o app</h2>
+        <p>Toque no botão verde acima usando o celular Android (com o mesmo Gmail que você nos passou), clique em <strong>"Tornar-se um testador"</strong> e depois em <strong>"Fazer download na Google Play"</strong>.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h2>Crie sua conta e confirme no e-mail</h2>
+        <p>Ao abrir o ComandFy, toque em <strong>Criar Conta</strong> e preencha:</p>
+        <ul>
+          <li>Seu nome e um nome fictício de loja (ex: <em>Café do Teste</em>).</li>
+          <li>Seu e-mail e uma senha forte (com letra maiúscula, minúscula, número e símbolo, ex: <code>Teste@2026</code>).</li>
+        </ul>
+        <div class="tip-box">
+          <strong>Confirmação:</strong> Abra seu e-mail (verifique também a caixa de Spam) e clique no link de confirmação enviado pelo ComandFy. Depois volte ao app e faça <strong>Login</strong>!
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h2>Passe em Configurações</h2>
+        <p>Na aba <strong>Configurações</strong>, teste mudar o <strong>Tema (Claro / Escuro)</strong>, atualizar dados da loja, conferir os turnos de atendimento e visualizar a tela de pareamento por QR Code.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h2>Monte ou edite o Cardápio</h2>
+        <p>Vá na aba <strong>Cardápio</strong> e experimente:</p>
+        <ul>
+          <li>Criar 1 ou 2 produtos novos (ex: <em>X-Salada — R$ 18,00</em> ou <em>Suco Natural — R$ 8,00</em>).</li>
+          <li>Editar o preço ou desativar/ativar a disponibilidade de um item.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h2>Abra uma Mesa e lance pedidos</h2>
+        <p>Na aba <strong>Comandas</strong>:</p>
+        <ul>
+          <li>Toque em qualquer mesa livre (ex: <strong>Mesa 01</strong>) ou teste a aba <strong>Entregas &amp; Retiradas</strong>.</li>
+          <li>Adicione produtos do cardápio, aumente/diminua quantidades ou adicione um segundo cliente na mesma mesa.</li>
+          <li>Toque em <strong>Salvar / Enviar Pedido</strong> para enviar a comanda para o salão.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h2>Gerencie, edite, apague e finalize Pedidos</h2>
+        <p>Na aba <strong>Pedidos</strong>, você vê todas as mesas abertas:</p>
+        <ul>
+          <li><strong>Visualizar / Editar:</strong> abra a comanda para conferir ou incluir mais itens.</li>
+          <li><strong>Apagar / Cancelar:</strong> teste cancelar uma comanda de teste usando o botão da lixeira.</li>
+          <li><strong>Finalizar (Pagar):</strong> marque o pedido como entregue, clique em <strong>Pagar</strong>, escolha a forma de pagamento (Dinheiro, Cartão ou PIX) e conclua o fechamento.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <h2>Confira as Notas e Relatórios</h2>
+        <p>Depois de finalizar 1 ou 2 comandas:</p>
+        <ul>
+          <li>Abra a aba <strong>Notas</strong> para ver o histórico de hoje e visualizar ou enviar o comprovante não fiscal.</li>
+          <li>Abra a aba <strong>Relatórios</strong> para conferir faturamento, formas de pagamento e produtos mais vendidos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FORMULÁRIO DE FEEDBACK DOS TESTADORES -->
+    <section id="avaliacao-testadores" class="survey-card">
+      <div class="survey-header">
+        <span class="survey-badge">Responder entre o 7º e 10º dia</span>
+        <h2>Formulário de Avaliação do Testador</h2>
+        <p>Leva menos de 2 minutos! Suas respostas vão direto para a nossa equipe corrigir detalhes e melhorar o ComandFy para a aprovação oficial na Play Store.</p>
+      </div>
+
+      <form id="testerFeedbackForm" novalidate>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="field-title" for="testerName">Seu nome completo <span class="req">*</span></label>
+            <input type="text" id="testerName" name="testerName" placeholder="Ex: Maria da Silva" required maxlength="120" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-title" for="testerEmail">Seu e-mail (usado no teste) <span class="req">*</span></label>
+            <input type="email" id="testerEmail" name="testerEmail" placeholder="Ex: maria@gmail.com" required maxlength="120" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-title" for="daysTesting">1. Há quantos dias você está testando o ComandFy? <span class="req">*</span></label>
+          <select id="daysTesting" name="daysTesting" required>
+            <option value="">Selecione uma opção...</option>
+            <option value="1 a 3 dias">1 a 3 dias</option>
+            <option value="4 a 6 dias">4 a 6 dias</option>
+            <option value="7 a 10 dias (recomendado)">7 a 10 dias (recomendado)</option>
+            <option value="Mais de 10 dias">Mais de 10 dias</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="field-title">2. Foi fácil criar a conta, confirmar o e-mail e fazer login? <span class="req">*</span></label>
+          <div class="options-list">
+            <label class="option-chip"><input type="radio" name="loginEase" value="Muito fácil e rápido" required /> Muito fácil e rápido</label>
+            <label class="option-chip"><input type="radio" name="loginEase" value="Fácil, sem problemas" /> Fácil, sem problemas</label>
+            <label class="option-chip"><input type="radio" name="loginEase" value="Demorou um pouco ou foi para o Spam" /> Demorou um pouco ou o e-mail foi para o Spam</label>
+            <label class="option-chip"><input type="radio" name="loginEase" value="Tive dificuldade para entrar" /> Tive dificuldade para entrar</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-title">3. Foi fácil navegar pelas telas e mexer no aplicativo? <span class="req">*</span></label>
+          <div class="options-list">
+            <label class="option-chip"><input type="radio" name="navigationEase" value="Muito intuitivo e fácil" required /> Muito intuitivo e fácil</label>
+            <label class="option-chip"><input type="radio" name="navigationEase" value="Fácil de entender" /> Fácil de entender</label>
+            <label class="option-chip"><input type="radio" name="navigationEase" value="Algumas telas pareceram confusas" /> Algumas telas pareceram confusas</label>
+            <label class="option-chip"><input type="radio" name="navigationEase" value="Achei difícil de usar" /> Achei difícil de usar</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-title">4. Quais telas você já testou? <span class="req">*</span></label>
+          <span class="field-hint">Marque todas as telas que você abriu durante os testes:</span>
+          <div class="options-grid">
+            <label class="option-chip"><input type="checkbox" name="screensTested" value="Login e Cadastro" /> Login e Cadastro</label>
+            <label class="option-chip"><input type="checkbox" name="screensTested" value="Cardápio" /> Cardápio</label>
+            <label class="option-chip"><input type="checkbox" name="screensTested" value="Comandas (Mesas / Delivery)" /> Comandas (Mesas / Delivery)</label>
+            <label class="option-chip"><input type="checkbox" name="screensTested" value="Pedidos (Editar / Pagar)" /> Pedidos (Editar / Pagar)</label>
+            <label class="option-chip"><input type="checkbox" name="screensTested" value="Notas / Comprovantes" /> Notas / Comprovantes</label>
+            <label class="option-chip"><input type="checkbox" name="screensTested" value="Relatórios" /> Relatórios</label>
+            <label class="option-chip"><input type="checkbox" name="screensTested" value="Configurações / Tema / Turnos" /> Configurações / Tema / Turnos</label>
+            <label class="option-chip"><input type="checkbox" name="screensTested" value="Modo Atendente / QR Code" /> Modo Atendente / QR Code</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-title">5. Aconteceu algum erro, travamento ou bug em alguma tela? <span class="req">*</span></label>
+          <div class="options-list">
+            <label class="option-chip"><input type="radio" name="bugsLevel" value="Nenhum bug — funcionou tudo certinho" required /> Nenhum bug — funcionou tudo certinho</label>
+            <label class="option-chip"><input type="radio" name="bugsLevel" value="1 ou 2 detalhes pequenos (visual ou texto)" /> 1 ou 2 detalhes pequenos (visual ou texto)</label>
+            <label class="option-chip"><input type="radio" name="bugsLevel" value="Alguns bugs que atrapalharam o uso" /> Alguns bugs que atrapalharam o uso</label>
+            <label class="option-chip"><input type="radio" name="bugsLevel" value="O app travou ou fechou sozinho" /> O app travou ou fechou sozinho</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-title">6. Como você avalia o visual (botões, textos) e a velocidade no seu celular? <span class="req">*</span></label>
+          <div class="options-list">
+            <label class="option-chip"><input type="radio" name="performanceRating" value="Excelente — rápido e bem organizado" required /> Excelente — rápido e bem organizado</label>
+            <label class="option-chip"><input type="radio" name="performanceRating" value="Bom — atende bem" /> Bom — atende bem</label>
+            <label class="option-chip"><input type="radio" name="performanceRating" value="Regular — algum texto cortado ou lentidão" /> Regular — algum texto cortado ou lentidão</label>
+            <label class="option-chip"><input type="radio" name="performanceRating" value="Precisa melhorar bastante" /> Precisa melhorar bastante</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-title">7. Na sua opinião, o app está pronto para uso em uma lanchonete ou restaurante? <span class="req">*</span></label>
+          <div class="options-list">
+            <label class="option-chip"><input type="radio" name="readiness" value="Sim, está pronto e eu recomendaria" required /> Sim, está pronto e eu recomendaria</label>
+            <label class="option-chip"><input type="radio" name="readiness" value="Sim, após pequenos ajustes" /> Sim, após pequenos ajustes</label>
+            <label class="option-chip"><input type="radio" name="readiness" value="Ainda precisa de melhorias maiores" /> Ainda precisa de melhorias maiores</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-title" for="bugDetails">8. Se encontrou algum bug ou erro, em qual tela foi e o que aconteceu? (opcional)</label>
+          <textarea id="bugDetails" name="bugDetails" maxlength="1000" placeholder="Ex: Na tela de Pedidos, ao clicar em pagar, o botão ficou um pouco apertado... (ou deixe em branco se não houve bugs)"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="field-title" for="suggestions">9. O que você mais gostou ou o que podemos melhorar antes do lançamento? <span class="req">*</span></label>
+          <textarea id="suggestions" name="suggestions" required maxlength="1000" placeholder="Conte em poucas palavras sua experiência geral, o que achou mais útil ou qualquer sugestão de melhoria..."></textarea>
+        </div>
+
+        <button type="submit" id="submitFeedbackBtn" class="submit-btn">
+          Enviar Minha Avaliação
+        </button>
+
+        <div id="formStatus" class="form-status" role="alert"></div>
+      </form>
+    </section>
+
+    <div class="feedback-card">
+      <h2>Prefere enviar um print ou falar diretamente por e-mail?</h2>
+      <p>Se quiser anexar uma captura de tela de algum detalhe, você também pode escrever para o nosso suporte oficial.</p>
+      <div class="feedback-actions">
+        <a class="btn-gold" target="_blank" rel="noopener noreferrer"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=suporte@cascdev.com&su=Feedback%20de%20Teste%20-%20ComandFy&body=Ol%C3%A1!%20Testei%20o%20ComandFy%20e%20gostaria%20de%20compartilhar%20o%20seguinte%20feedback%3A%0A%0A">
+          Enviar E-mail pelo Gmail
+        </a>
+        <button type="button" class="btn-outline"
+          onclick="navigator.clipboard.writeText('suporte@cascdev.com'); this.textContent='E-mail copiado!';">
+          Copiar suporte@cascdev.com
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="./index.html">&larr; Central Legal</a> &bull;
+    <a href="./privacidade.html">Política de Privacidade</a> &bull;
+    <a href="./excluir-conta.html">Exclusão de Conta</a>
+  </footer>
+
+  <script>
+    (function () {
+      const ENDPOINT = 'https://avythsztyzvunqfuolhp.supabase.co/functions/v1/submit-support-request';
+      const ANON_KEY = 'sb_publishable_KbwJWih_GPEKlYeV7DbxhQ_aVsU5isc';
+
+      const form = document.getElementById('testerFeedbackForm');
+      const submitBtn = document.getElementById('submitFeedbackBtn');
+      const statusBox = document.getElementById('formStatus');
+
+      function showStatus(type, htmlMessage) {
+        statusBox.className = 'form-status ' + type;
+        statusBox.innerHTML = htmlMessage;
+        statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function getCheckedValue(name) {
+        const el = form.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : '';
+      }
+
+      function getCheckedValues(name) {
+        return Array.from(form.querySelectorAll('input[name="' + name + '"]:checked')).map(function (el) {
+          return el.value;
+        });
+      }
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+
+        const testerName = document.getElementById('testerName').value.trim();
+        const testerEmail = document.getElementById('testerEmail').value.trim().toLowerCase();
+        const daysTesting = document.getElementById('daysTesting').value.trim();
+        const loginEase = getCheckedValue('loginEase');
+        const navigationEase = getCheckedValue('navigationEase');
+        const screensTested = getCheckedValues('screensTested');
+        const bugsLevel = getCheckedValue('bugsLevel');
+        const performanceRating = getCheckedValue('performanceRating');
+        const readiness = getCheckedValue('readiness');
+        const bugDetails = document.getElementById('bugDetails').value.trim();
+        const suggestions = document.getElementById('suggestions').value.trim();
+
+        if (!testerName || testerName.length < 2) {
+          showStatus('error', 'Por favor, informe seu <strong>nome completo</strong>.');
+          return;
+        }
+        if (!testerEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(testerEmail)) {
+          showStatus('error', 'Por favor, informe um <strong>e-mail válido</strong>.');
+          return;
+        }
+        if (!daysTesting || !loginEase || !navigationEase || !bugsLevel || !performanceRating || !readiness) {
+          showStatus('error', 'Por favor, responda todas as perguntas obrigatórias marcadas com <strong>*</strong>.');
+          return;
+        }
+        if (screensTested.length === 0) {
+          showStatus('error', 'Selecione pelo menos uma <strong>tela testada</strong> na pergunta 4.');
+          return;
+        }
+        if (!suggestions || suggestions.length < 4) {
+          showStatus('error', 'Conte brevemente o que achou ou o que podemos melhorar na <strong>pergunta 9</strong>.');
+          return;
+        }
+
+        const formattedMessage = [
+          '=== AVALIAÇÃO DE TESTADOR (TESTE FECHADO PLAY STORE) ===',
+          'Nome: ' + testerName,
+          'E-mail: ' + testerEmail,
+          'Tempo de teste: ' + daysTesting,
+          '--------------------------------------------------------',
+          '1) Login e confirmação de e-mail: ' + loginEase,
+          '2) Facilidade de navegação: ' + navigationEase,
+          '3) Telas testadas: ' + screensTested.join(', '),
+          '4) Ocorrência de bugs: ' + bugsLevel,
+          '5) Visual e velocidade: ' + performanceRating,
+          '6) Prontidão para uso real: ' + readiness,
+          '--------------------------------------------------------',
+          'Bugs relatados:',
+          bugDetails || '(Nenhum bug relatado)',
+          '',
+          'Pontos positivos / Sugestões de melhoria:',
+          suggestions
+        ].join('\n');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando avaliação...';
+
+        try {
+          const response = await fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': ANON_KEY
+            },
+            body: JSON.stringify({
+              requestType: 'general_support',
+              requesterName: testerName,
+              requesterEmail: testerEmail,
+              establishmentName: 'Teste Fechado Play Store',
+              subject: '[Feedback Teste Fechado] ' + testerName,
+              message: formattedMessage,
+              source: 'web_form'
+            })
+          });
+
+          const data = await response.json().catch(function () { return {}; });
+          if (!response.ok || !data.success) {
+            throw new Error(data.error || 'Não foi possível registrar o feedback agora.');
+          }
+
+          form.reset();
+          showStatus(
+            'success',
+            '<strong>Avaliação enviada com sucesso!</strong> Muito obrigado pela ajuda, ' +
+              testerName.replace(/</g, '&lt;') +
+              '.<br/>Protocolo registrado: <strong>#' +
+              (data.protocol || 'OK') +
+              '</strong>.'
+          );
+        } catch (err) {
+          const mailBody = encodeURIComponent(formattedMessage);
+          showStatus(
+            'error',
+            'Não foi possível enviar automaticamente (' +
+              String(err && err.message ? err.message : 'erro de conexão').replace(/</g, '&lt;') +
+              '). Você pode clicar abaixo para enviar pelo Gmail com suas respostas já preenchidas:<br/><br/>' +
+              '<a class="btn-gold" style="display:inline-block" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&fs=1&to=suporte@cascdev.com&su=' +
+              encodeURIComponent('[Feedback Teste Fechado] ' + testerName) +
+              '&body=' + mailBody +
+              '">Enviar Respostas pelo Gmail</a>'
+          );
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar Minha Avaliação';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
